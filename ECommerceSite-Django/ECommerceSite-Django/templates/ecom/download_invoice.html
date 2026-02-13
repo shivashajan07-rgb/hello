@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+
+<head>
+  <meta charset="utf-8">
+
+  <style>
+    @page {
+      size: A4;
+      margin: 1cm;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #555;
+    }
+
+    .invoice-box {
+      max-width: 800px;
+      margin: auto;
+      padding: 30px;
+      border: 1px solid #eee;
+      font-size: 14px;
+      line-height: 22px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    td {
+      padding: 8px;
+      vertical-align: top;
+    }
+
+    .heading td {
+      background: #f2f2f2;
+      font-weight: bold;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .title h5 {
+      margin: 0;
+      font-size: 20px;
+      color: #333;
+    }
+
+    .info-table td {
+      width: 50%;
+    }
+
+    .product-img {
+      height: 80px;
+      width: auto;
+      border: 1px solid #ddd;
+      padding: 4px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="invoice-box">
+
+    <!-- Header -->
+    <table>
+      <tr>
+        <td class="title">
+          <h5>Ecommerce Site – Django</h5>
+        </td>
+        <td style="text-align:right;">
+          Order Date:<br>
+          {{ orderDate }}
+        </td>
+      </tr>
+    </table>
+
+    <hr>
+
+    <!-- Customer Info -->
+    <table class="info-table">
+      <tr>
+        <td>
+          <strong>Customer</strong><br>
+          {{ customerName }}<br><br>
+
+          <strong>Email</strong><br>
+          {{ customerEmail }}
+        </td>
+
+        <td>
+          <strong>Contact</strong><br>
+          {{ customerMobile }}<br><br>
+
+          <strong>Shipment Address</strong><br>
+          {{ shipmentAddress }}
+        </td>
+      </tr>
+    </table>
+
+    <hr>
+
+    <!-- Product Info -->
+    <table class="info-table">
+      <tr>
+        <td>
+          <strong>Product Image</strong><br><br>
+          <img src="{{ product_image.url }}" class="product-img" alt="Product Image"><br><br>
+
+          <strong>Price</strong><br>
+          ₹{{ productPrice }}
+        </td>
+
+        <td>
+          <strong>Product</strong><br>
+          {{ productName }}<br><br>
+
+          <strong>Description</strong><br>
+          {{ productDescription }}
+        </td>
+      </tr>
+    </table>
+
+    <hr>
+
+    <!-- Order Status -->
+    <table>
+      <tr>
+        <td>
+          <strong>Order Status</strong><br><br>
+          {{ orderStatus }}
+        </td>
+      </tr>
+    </table>
+
+  </div>
+
+</body>
+</html>
